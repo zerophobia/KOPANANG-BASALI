@@ -81,6 +81,14 @@
   </header>
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
+    <!-- Total Group Money Summary -->
+    <div id="groupMoneySummary" class="mb-4 bg-white rounded-xl border border-tealbrand-200 shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-gradient-to-r from-tealbrand-700 via-tealbrand-600 to-goldbrand-500 text-white flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs sm:text-sm font-bold tracking-wide uppercase">Total Group Money</span>
+        <span id="groupTotalMoney" class="text-lg sm:text-xl font-extrabold">R0</span>
+      </div>
+    </div>
+
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
       <!-- LEFT: MEMBERS LIST (LIKE PAGES IN THE BOOK) -->
       <aside class="lg:col-span-4 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden no-print">
@@ -426,7 +434,6 @@
     }
 
     function saveState() {
-      state.lastUpdated = new Date().toISOString();
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
@@ -1386,9 +1393,25 @@
       el.textContent = `Last edited: ${formatted}`;
     }
 
+    function updateGroupMoneyUI() {
+      let grandSeabo = 0, grandTier = 0, grandTsoala = 0, grandUnpaid = 0;
+      (state.members || []).forEach(m => {
+        grandSeabo += getMemberSeaboTotal(m);
+        grandTier += getMemberTierValuesTotal(m);
+        const kalRows = computeKalimoRows(m.kalimoRows);
+        grandTsoala += kalRows.filter(r => r.tsoalaPaid).reduce((sum, r) => sum + r.tsoala, 0);
+        grandUnpaid += getMemberLatestKalimo(m).balance;
+      });
+      const grandTotal = grandSeabo + grandTier + grandTsoala - grandUnpaid;
+
+      const elTotal = document.getElementById('groupTotalMoney');
+      if (elTotal) elTotal.textContent = `R${formatNum(grandTotal)}`;
+    }
+
     function renderAll() {
       updateLastEditedUI();
       updateLockUI();
+      updateGroupMoneyUI();
       renderMemberList();
       renderBookPage();
       lucide.createIcons();
@@ -1399,6 +1422,7 @@
       if (!requireEditAccess()) return;
       state.lastUpdated = new Date().toISOString();
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateLastEditedUI();
 
       // Escape "<" so embedded JSON can never close the enclosing script tag
       const safeJson = JSON.stringify(state).replace(/</g, '\\u003c');
