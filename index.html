@@ -199,354 +199,6 @@
 
       <!-- RIGHT: SELECTED MEMBER'S NOTEBOOK PAGE -->
       <section class="lg:col-span-8 space-y-5" id="memberBookPage">
-        
-
-        <!-- Member Header Card -->
-        <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-goldbrand-600">Member Page</div>
-            <h2 class="text-2xl font-extrabold text-tealbrand-800">NTAOLENG TSENOLI</h2>
-            <div class="flex flex-wrap items-center gap-2 mt-1.5">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-red-50 text-[#E60000] border border-red-200">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#E60000"></rect><path d="M5.5 16.5V7.5h2.6l3.9 5.5 3.9-5.5h2.6v9h-2.5v-5.2l-3 4.2h-2l-3-4.2v5.2H5.5z" fill="#ffffff"></path><rect x="4" y="18.2" width="16" height="2.2" rx="1.1" fill="#22c55e"></rect></svg>
-                <span>M-PESA: <span class="text-[#E60000]">56551945</span></span>
-              </span>
-              
-                <button type="button" onclick="copyMpesa('m-1798481414519')" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition no-print" title="Copy M-PESA number">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="copy" class="lucide lucide-copy w-3 h-3"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
-                  <span>Copy</span>
-                </button>
-              
-              
-                <button type="button" onclick="openEditMpesaModal('m-1798481414519')" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-white border border-tealbrand-200 text-tealbrand-700 hover:bg-tealbrand-50 transition no-print">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pencil" class="lucide lucide-pencil w-3 h-3"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>
-                  <span>Edit M-PESA</span>
-                </button>
-              
-            </div>
-            <div class="flex flex-wrap items-center gap-2 mt-2 no-print">
-              <button type="button" onclick="exportMemberPdf('m-1798481414519')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-tealbrand-700 text-white hover:bg-tealbrand-800 transition">
-                <span>Export PDF</span>
-              </button>
-              <button type="button" onclick="exportMemberCsv('m-1798481414519')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border border-tealbrand-700 text-tealbrand-700 bg-white hover:bg-tealbrand-50 transition">
-                <span>Export CSV</span>
-              </button>
-              
-                <button type="button" onclick="openDeleteMemberModal('m-1798481414519')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border border-rose-300 text-rose-600 bg-white hover:bg-rose-50 transition">
-                  <span>Delete Member</span>
-                </button>
-              
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center gap-3 text-xs">
-            <div class="px-3 py-2 rounded-lg bg-tealbrand-50 border border-tealbrand-200">
-              <div class="text-slate-500">Seabo Paid</div>
-              <div class="text-base font-extrabold text-tealbrand-800">R3,890</div>
-            </div>
-            <div class="px-3 py-2 rounded-lg bg-amber-50 border border-amber-200">
-              <div class="text-slate-500">Kalimo Balance</div>
-              <div class="text-base font-extrabold text-amber-700">R0</div>
-            </div>
-            <div class="px-3 py-2 rounded-lg bg-emerald-50 border border-emerald-200">
-              <div class="text-slate-500">Next 20% Tsoala</div>
-              <div class="text-base font-extrabold text-emerald-700">R0</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- PART 1: MONTHLY TIER TABLE (EXACT NOTEBOOK FORMAT) -->
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="px-4 py-3 bg-tealbrand-700 text-white flex items-center justify-between">
-            <h3 class="text-sm font-bold tracking-wide">NTAOLENG TSENOLI — Monthly Tier Payments</h3>
-            <span class="text-xs text-tealbrand-100">Click ✓ to mark month Paid</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm border-collapse">
-              <thead>
-                <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-600">
-                  <th class="py-2.5 px-4 text-left font-bold">Month</th>
-                  <th class="py-2.5 px-4 text-right font-bold">Amount</th>
-                  <th class="py-2.5 px-4 text-center font-bold">Paid (✓)</th>
-                  <th class="py-2.5 px-4 text-center font-bold">Tier</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                
-                    <tr class="bg-emerald-50/40">
-                      <td class="py-2 px-4 font-bold text-tealbrand-800">Jan</td>
-                      <td class="py-2 px-4 text-right font-bold text-slate-800">220</td>
-                      <td class="py-2 px-4 text-center">
-                        <button type="button" onclick="toggleSeaboPaid('m-1798481414519', 'Jan')" class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-sm font-extrabold transition bg-emerald-600 border-emerald-600 text-white shadow-xs">
-                          ✓
-                        </button>
-                      </td>
-                      <td class="py-2 px-4 text-center">
-                        <select onchange="changeMonthTier('m-1798481414519', 'Jan', this.value)" class="px-2 py-1 text-xs font-bold border border-slate-200 rounded-md bg-white text-tealbrand-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 ">
-                          <option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="10" selected="">10</option><option value="15">15</option>
-                        </select>
-                      </td>
-                    </tr>
-                  
-                    <tr class="bg-emerald-50/40">
-                      <td class="py-2 px-4 font-bold text-tealbrand-800">Feb</td>
-                      <td class="py-2 px-4 text-right font-bold text-slate-800">420</td>
-                      <td class="py-2 px-4 text-center">
-                        <button type="button" onclick="toggleSeaboPaid('m-1798481414519', 'Feb')" class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-sm font-extrabold transition bg-emerald-600 border-emerald-600 text-white shadow-xs">
-                          ✓
-                        </button>
-                      </td>
-                      <td class="py-2 px-4 text-center">
-                        <select onchange="changeMonthTier('m-1798481414519', 'Feb', this.value)" class="px-2 py-1 text-xs font-bold border border-slate-200 rounded-md bg-white text-tealbrand-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 ">
-                          <option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="10" selected="">10</option><option value="15">15</option>
-                        </select>
-                      </td>
-                    </tr>
-                  
-                    <tr class="bg-emerald-50/40">
-                      <td class="py-2 px-4 font-bold text-tealbrand-800">Mar</td>
-                      <td class="py-2 px-4 text-right font-bold text-slate-800">650</td>
-                      <td class="py-2 px-4 text-center">
-                        <button type="button" onclick="toggleSeaboPaid('m-1798481414519', 'Mar')" class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-sm font-extrabold transition bg-emerald-600 border-emerald-600 text-white shadow-xs">
-                          ✓
-                        </button>
-                      </td>
-                      <td class="py-2 px-4 text-center">
-                        <select onchange="changeMonthTier('m-1798481414519', 'Mar', this.value)" class="px-2 py-1 text-xs font-bold border border-slate-200 rounded-md bg-white text-tealbrand-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 ">
-                          <option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="10" selected="">10</option><option value="15">15</option>
-                        </select>
-                      </td>
-                    </tr>
-                  
-                    <tr class="hover:bg-slate-50">
-                      <td class="py-2 px-4 font-bold text-tealbrand-800">Apr</td>
-                      <td class="py-2 px-4 text-right font-bold text-slate-800">850</td>
-                      <td class="py-2 px-4 text-center">
-                        <button type="button" onclick="toggleSeaboPaid('m-1798481414519', 'Apr')" class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-sm font-extrabold transition bg-white border-slate-300 text-slate-300 hover:border-tealbrand-600 hover:text-tealbrand-600">
-                          ✓
-                        </button>
-                      </td>
-                      <td class="py-2 px-4 text-center">
-                        <select onchange="changeMonthTier('m-1798481414519', 'Apr', this.value)" class="px-2 py-1 text-xs font-bold border border-slate-200 rounded-md bg-white text-tealbrand-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 ">
-                          <option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="10" selected="">10</option><option value="15">15</option>
-                        </select>
-                      </td>
-                    </tr>
-                  
-                    <tr class="hover:bg-slate-50">
-                      <td class="py-2 px-4 font-bold text-tealbrand-800">May</td>
-                      <td class="py-2 px-4 text-right font-bold text-slate-800">1,080</td>
-                      <td class="py-2 px-4 text-center">
-                        <button type="button" onclick="toggleSeaboPaid('m-1798481414519', 'May')" class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-sm font-extrabold transition bg-white border-slate-300 text-slate-300 hover:border-tealbrand-600 hover:text-tealbrand-600">
-                          ✓
-                        </button>
-                      </td>
-                      <td class="py-2 px-4 text-center">
-                        <select onchange="changeMonthTier('m-1798481414519', 'May', this.value)" class="px-2 py-1 text-xs font-bold border border-slate-200 rounded-md bg-white text-tealbrand-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 ">
-                          <option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="10" selected="">10</option><option value="15">15</option>
-                        </select>
-                      </td>
-                    </tr>
-                  
-                    <tr class="hover:bg-slate-50">
-                      <td class="py-2 px-4 font-bold text-tealbrand-800">Jun</td>
-                      <td class="py-2 px-4 text-right font-bold text-slate-800">1,300</td>
-                      <td class="py-2 px-4 text-center">
-                        <button type="button" onclick="toggleSeaboPaid('m-1798481414519', 'Jun')" class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-sm font-extrabold transition bg-white border-slate-300 text-slate-300 hover:border-tealbrand-600 hover:text-tealbrand-600">
-                          ✓
-                        </button>
-                      </td>
-                      <td class="py-2 px-4 text-center">
-                        <select onchange="changeMonthTier('m-1798481414519', 'Jun', this.value)" class="px-2 py-1 text-xs font-bold border border-slate-200 rounded-md bg-white text-tealbrand-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 ">
-                          <option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="10" selected="">10</option><option value="15">15</option>
-                        </select>
-                      </td>
-                    </tr>
-                  
-                    <tr class="hover:bg-slate-50">
-                      <td class="py-2 px-4 font-bold text-tealbrand-800">Jul</td>
-                      <td class="py-2 px-4 text-right font-bold text-slate-800">1,510</td>
-                      <td class="py-2 px-4 text-center">
-                        <button type="button" onclick="toggleSeaboPaid('m-1798481414519', 'Jul')" class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-sm font-extrabold transition bg-white border-slate-300 text-slate-300 hover:border-tealbrand-600 hover:text-tealbrand-600">
-                          ✓
-                        </button>
-                      </td>
-                      <td class="py-2 px-4 text-center">
-                        <select onchange="changeMonthTier('m-1798481414519', 'Jul', this.value)" class="px-2 py-1 text-xs font-bold border border-slate-200 rounded-md bg-white text-tealbrand-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 ">
-                          <option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="10" selected="">10</option><option value="15">15</option>
-                        </select>
-                      </td>
-                    </tr>
-                  
-                    <tr class="hover:bg-slate-50">
-                      <td class="py-2 px-4 font-bold text-tealbrand-800">Aug</td>
-                      <td class="py-2 px-4 text-right font-bold text-slate-800">1,740</td>
-                      <td class="py-2 px-4 text-center">
-                        <button type="button" onclick="toggleSeaboPaid('m-1798481414519', 'Aug')" class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-sm font-extrabold transition bg-white border-slate-300 text-slate-300 hover:border-tealbrand-600 hover:text-tealbrand-600">
-                          ✓
-                        </button>
-                      </td>
-                      <td class="py-2 px-4 text-center">
-                        <select onchange="changeMonthTier('m-1798481414519', 'Aug', this.value)" class="px-2 py-1 text-xs font-bold border border-slate-200 rounded-md bg-white text-tealbrand-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 ">
-                          <option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="10" selected="">10</option><option value="15">15</option>
-                        </select>
-                      </td>
-                    </tr>
-                  
-                    <tr class="hover:bg-slate-50">
-                      <td class="py-2 px-4 font-bold text-tealbrand-800">Sep</td>
-                      <td class="py-2 px-4 text-right font-bold text-slate-800">1,950</td>
-                      <td class="py-2 px-4 text-center">
-                        <button type="button" onclick="toggleSeaboPaid('m-1798481414519', 'Sep')" class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-sm font-extrabold transition bg-white border-slate-300 text-slate-300 hover:border-tealbrand-600 hover:text-tealbrand-600">
-                          ✓
-                        </button>
-                      </td>
-                      <td class="py-2 px-4 text-center">
-                        <select onchange="changeMonthTier('m-1798481414519', 'Sep', this.value)" class="px-2 py-1 text-xs font-bold border border-slate-200 rounded-md bg-white text-tealbrand-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 ">
-                          <option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="10" selected="">10</option><option value="15">15</option>
-                        </select>
-                      </td>
-                    </tr>
-                  
-                    <tr class="hover:bg-slate-50">
-                      <td class="py-2 px-4 font-bold text-tealbrand-800">Oct</td>
-                      <td class="py-2 px-4 text-right font-bold text-slate-800">2,170</td>
-                      <td class="py-2 px-4 text-center">
-                        <button type="button" onclick="toggleSeaboPaid('m-1798481414519', 'Oct')" class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-sm font-extrabold transition bg-white border-slate-300 text-slate-300 hover:border-tealbrand-600 hover:text-tealbrand-600">
-                          ✓
-                        </button>
-                      </td>
-                      <td class="py-2 px-4 text-center">
-                        <select onchange="changeMonthTier('m-1798481414519', 'Oct', this.value)" class="px-2 py-1 text-xs font-bold border border-slate-200 rounded-md bg-white text-tealbrand-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 ">
-                          <option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="10" selected="">10</option><option value="15">15</option>
-                        </select>
-                      </td>
-                    </tr>
-                  
-                    <tr class="hover:bg-slate-50">
-                      <td class="py-2 px-4 font-bold text-tealbrand-800">Nov</td>
-                      <td class="py-2 px-4 text-right font-bold text-slate-800">2,390</td>
-                      <td class="py-2 px-4 text-center">
-                        <button type="button" onclick="toggleSeaboPaid('m-1798481414519', 'Nov')" class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-sm font-extrabold transition bg-white border-slate-300 text-slate-300 hover:border-tealbrand-600 hover:text-tealbrand-600">
-                          ✓
-                        </button>
-                      </td>
-                      <td class="py-2 px-4 text-center">
-                        <select onchange="changeMonthTier('m-1798481414519', 'Nov', this.value)" class="px-2 py-1 text-xs font-bold border border-slate-200 rounded-md bg-white text-tealbrand-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 ">
-                          <option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="10" selected="">10</option><option value="15">15</option>
-                        </select>
-                      </td>
-                    </tr>
-                  
-                    <tr class="bg-emerald-50/40">
-                      <td class="py-2 px-4 font-bold text-tealbrand-800">Dec</td>
-                      <td class="py-2 px-4 text-right font-bold text-slate-800">2,600</td>
-                      <td class="py-2 px-4 text-center">
-                        <button type="button" onclick="toggleSeaboPaid('m-1798481414519', 'Dec')" class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-sm font-extrabold transition bg-emerald-600 border-emerald-600 text-white shadow-xs">
-                          ✓
-                        </button>
-                      </td>
-                      <td class="py-2 px-4 text-center">
-                        <select onchange="changeMonthTier('m-1798481414519', 'Dec', this.value)" class="px-2 py-1 text-xs font-bold border border-slate-200 rounded-md bg-white text-tealbrand-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 ">
-                          <option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="10" selected="">10</option><option value="15">15</option>
-                        </select>
-                      </td>
-                    </tr>
-                  
-              </tbody>
-              <tfoot>
-                <tr class="bg-goldbrand-50 border-t-2 border-goldbrand-500 font-extrabold text-tealbrand-800">
-                  <td class="py-2.5 px-4">TOTAL PAID</td>
-                  <td class="py-2.5 px-4 text-right text-base">R3,890</td>
-                  <td colspan="2" class="py-2.5 px-4 text-xs text-slate-500 font-semibold text-right">Checked months total</td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
-        </div>
-
-        <!-- PART 2: KALIMO (LOAN) & TSOALA (20% INTEREST) TABLE -->
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="px-4 py-3 bg-tealbrand-700 text-white flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-bold tracking-wide">Kalimo (Loan) &amp; Tsoala (20% Interest)</h3>
-              <p class="text-[11px] text-tealbrand-100">Add new loan (+), record partial payment (-), and check off 20% Tsoala paid</p>
-            </div>
-            <span class="text-xs font-bold bg-goldbrand-500 text-white px-2.5 py-1 rounded-full">Tsoala Paid: R0</span>
-          </div>
-
-          
-          <!-- Simple Inline Entry Bar for Kalimo -->
-          <div class="p-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-end gap-2.5 no-print">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Month</label>
-              <select id="kalimoMonthSelect" class="px-2.5 py-1.5 text-xs font-bold border border-slate-300 rounded-lg bg-white">
-                <option value="Jan" selected="">Jan</option><option value="Feb">Feb</option><option value="Mar">Mar</option><option value="Apr">Apr</option><option value="May">May</option><option value="Jun">Jun</option><option value="Jul">Jul</option><option value="Aug">Aug</option><option value="Sep">Sep</option><option value="Oct">Oct</option><option value="Nov">Nov</option><option value="Dec">Dec</option>
-              </select>
-            </div>
-            <div class="flex-1 min-w-[130px]">
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">+ New Kalimo / Loan (R)</label>
-              <input id="kalimoAddInput" type="number" min="0" step="1" placeholder="e.g. 1500" class="w-full px-2.5 py-1.5 text-xs font-bold border border-slate-300 rounded-lg bg-white">
-            </div>
-            <div class="flex-1 min-w-[130px]">
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">- Partial Paid (R)</label>
-              <input id="kalimoPartialInput" type="number" min="0" step="1" placeholder="e.g. 200" class="w-full px-2.5 py-1.5 text-xs font-bold border border-slate-300 rounded-lg bg-white">
-            </div>
-            <button type="button" onclick="addOrUpdateKalimoMonth('m-1798481414519')" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-tealbrand-700 text-white hover:bg-tealbrand-800 shadow-xs transition">
-              Record Month
-            </button>
-          </div>
-          
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm border-collapse">
-              <thead>
-                <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-600">
-                  <th class="py-2.5 px-4 text-left font-bold">Month</th>
-                  <th class="py-2.5 px-4 text-left font-bold">Kalimo (Loan)</th>
-                  <th class="py-2.5 px-4 text-right font-bold">Tsoala (20%)</th>
-                  <th class="py-2.5 px-4 text-center font-bold">Tsoala Paid (✓)</th>
-                  <th class="py-2.5 px-4 text-right font-bold no-print"></th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                
-                  <tr><td colspan="5" class="py-6 text-center text-xs text-slate-400">No Kalimo recorded yet. Enter an amount above and click Record Month.</td></tr>
-                
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- PART 3: TOTAL MEMBER GETS (MONTHS PAID + TIER VALUES + TSOALA - UNPAID LOAN) -->
-        <div class="bg-white rounded-xl border-2 border-tealbrand-700 shadow-sm overflow-hidden">
-          <div class="px-4 py-3 bg-tealbrand-700 text-white flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm font-bold tracking-wide">NTAOLENG TSENOLI — Total Member Gets</h3>
-            <span class="text-xs text-tealbrand-100">Months Paid + Tier Values + (Tsoala − Unpaid Loan)</span>
-          </div>
-          <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center">
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <div class="text-[11px] font-bold uppercase text-slate-500">Months Paid (Seabo)</div>
-              <div class="text-base font-extrabold text-tealbrand-800 mt-0.5">R3,890</div>
-            </div>
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <div class="text-[11px] font-bold uppercase text-slate-500">+ Tier Values Total</div>
-              <div class="text-base font-extrabold text-tealbrand-800 mt-0.5">R40</div>
-            </div>
-            <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200">
-              <div class="text-[11px] font-bold uppercase text-emerald-700">+ Tsoala Paid</div>
-              <div class="text-base font-extrabold text-emerald-700 mt-0.5">R0</div>
-            </div>
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <div class="text-[11px] font-bold uppercase text-slate-500">− Unpaid Loan</div>
-              <div class="text-base font-extrabold text-slate-500 mt-0.5">R0 (Paid)</div>
-              <div class="text-[10px] text-slate-500 mt-0.5">Net Tsoala: R0</div>
-            </div>
-            <div class="p-3 rounded-lg bg-goldbrand-50 border-2 border-goldbrand-500">
-              <div class="text-[11px] font-bold uppercase text-goldbrand-700">= Total Member Gets</div>
-              <div class="text-xl font-extrabold text-tealbrand-800 mt-0.5">R3,930</div>
-            </div>
-          </div>
-        </div>
       </section>
     </div>
   </main>
@@ -1046,21 +698,150 @@
       const netTsoala = totalTsoalaPaid - unpaidLoan;
       const totalMemberGets = seaboPaidTotal + tierValuesTotal + netTsoala;
 
-      // Next suggested month for Kalimo
-      const usedMonths = new Set(computedKalimo.map(r => r.month));
-      const nextMonth = MONTHS.find(mo => !usedMonths.has(mo)) || 'Dec';
-
-      container.innerHTML = `
-        ${!isEditUnlocked ? `
+      // View-Only Mode: Display member area just as in the exported PDF
+      if (!isEditUnlocked) {
+        container.innerHTML = `
           <div class="bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900 no-print">
             <div class="flex items-center gap-2">
               <i data-lucide="lock" class="w-4 h-4 text-amber-600 shrink-0"></i>
               <span><strong>View-Only Mode:</strong> Records are protected. Only admins with the password can edit.</span>
             </div>
-            <button type="button" onclick="openUnlockModal()" class="px-3 py-1 rounded-lg font-bold bg-amber-600 text-white hover:bg-amber-700 transition">Unlock to Edit</button>
+            <div class="flex items-center gap-2">
+              ${m.mpesa ? `
+                <button type="button" onclick="copyMpesa('${m.id}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition" title="Copy M-PESA number">
+                  <i data-lucide="copy" class="w-3 h-3"></i>
+                  <span>Copy M-PESA</span>
+                </button>
+              ` : ''}
+              <button type="button" onclick="exportMemberPdf('${m.id}')" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg font-bold bg-tealbrand-700 text-white hover:bg-tealbrand-800 transition">
+                <span>Export PDF</span>
+              </button>
+              <button type="button" onclick="openUnlockModal()" class="px-3 py-1 rounded-lg font-bold bg-amber-600 text-white hover:bg-amber-700 transition">Unlock to Edit</button>
+            </div>
           </div>
-        ` : ''}
 
+          <!-- PDF-Style Member Ledger Sheet -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <!-- PDF Banner Header -->
+            <div class="px-6 py-4 bg-tealbrand-700 text-white">
+              <h2 class="text-base sm:text-lg font-bold tracking-wide leading-tight">KOPANANG BASALI — SOCIETY OF SUPER WOMEN</h2>
+              <p class="text-xs sm:text-sm text-tealbrand-100 mt-1">Member Ledger: ${escapeHtml(m.name)} &nbsp;&bull;&nbsp; M-PESA: ${m.mpesa ? escapeHtml(m.mpesa) : 'Not set'}</p>
+            </div>
+
+            <div class="p-4 sm:p-6 space-y-5">
+              <!-- Table 1: Monthly Tier Payments -->
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs sm:text-sm border-collapse border border-slate-300">
+                  <thead>
+                    <tr class="bg-tealbrand-700 text-white">
+                      <th class="py-2 px-3 text-left font-bold border border-slate-300">Month</th>
+                      <th class="py-2 px-3 text-left font-bold border border-slate-300">Amount (R)</th>
+                      <th class="py-2 px-3 text-left font-bold border border-slate-300">Paid</th>
+                      <th class="py-2 px-3 text-left font-bold border border-slate-300">Tier</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${MONTHS.map(mo => {
+                      const r = getSeaboRowState(m, mo);
+                      return `
+                        <tr class="bg-white">
+                          <td class="py-1.5 px-3 border border-slate-300 text-slate-800">${mo}</td>
+                          <td class="py-1.5 px-3 border border-slate-300 text-slate-800">${formatNum(r.amount)}</td>
+                          <td class="py-1.5 px-3 border border-slate-300 ${r.paid ? 'text-emerald-700 font-semibold' : 'text-slate-600'}">${r.paid ? 'Paid' : 'Unpaid'}</td>
+                          <td class="py-1.5 px-3 border border-slate-300 text-slate-800">R${r.tier}</td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                  <tfoot>
+                    <tr class="bg-goldbrand-50 font-bold text-tealbrand-700">
+                      <td class="py-2 px-3 border border-slate-300">TOTAL PAID</td>
+                      <td class="py-2 px-3 border border-slate-300">R${formatNum(seaboPaidTotal)}</td>
+                      <td class="py-2 px-3 border border-slate-300"></td>
+                      <td class="py-2 px-3 border border-slate-300">Tier Sum: R${formatNum(tierValuesTotal)}</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+
+              <!-- Table 2: Kalimo (Loan) & Tsoala (20%) -->
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs sm:text-sm border-collapse border border-slate-300">
+                  <thead>
+                    <tr class="bg-tealbrand-700 text-white">
+                      <th class="py-2 px-3 text-left font-bold border border-slate-300">Month</th>
+                      <th class="py-2 px-3 text-left font-bold border border-slate-300">Kalimo (Loan)</th>
+                      <th class="py-2 px-3 text-left font-bold border border-slate-300">Remaining</th>
+                      <th class="py-2 px-3 text-left font-bold border border-slate-300">Tsoala (20%)</th>
+                      <th class="py-2 px-3 text-left font-bold border border-slate-300">Tsoala Paid</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${computedKalimo.length ? computedKalimo.map(k => `
+                      <tr class="bg-white">
+                        <td class="py-1.5 px-3 border border-slate-300 text-slate-800 whitespace-nowrap">${k.month}</td>
+                        <td class="py-1.5 px-3 border border-slate-300 text-slate-800">${k.formula}</td>
+                        <td class="py-1.5 px-3 border border-slate-300 text-slate-800 whitespace-nowrap">R${formatNum(k.endBal)}</td>
+                        <td class="py-1.5 px-3 border border-slate-300 text-slate-800 whitespace-nowrap">R${formatNum(k.tsoala)}</td>
+                        <td class="py-1.5 px-3 border border-slate-300 ${k.tsoalaPaid ? 'text-emerald-700 font-semibold' : 'text-slate-600'}">${k.tsoalaPaid ? 'Paid' : 'Unpaid'}</td>
+                      </tr>
+                    `).join('') : `
+                      <tr class="bg-white">
+                        <td class="py-1.5 px-3 border border-slate-300 text-slate-600">—</td>
+                        <td class="py-1.5 px-3 border border-slate-300 text-slate-600">No Kalimo recorded</td>
+                        <td class="py-1.5 px-3 border border-slate-300 text-slate-600">R0</td>
+                        <td class="py-1.5 px-3 border border-slate-300 text-slate-600">R0</td>
+                        <td class="py-1.5 px-3 border border-slate-300 text-slate-600">—</td>
+                      </tr>
+                    `}
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Table 3: Total Member Gets Breakdown -->
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs sm:text-sm border-collapse border border-slate-300 font-bold">
+                  <thead>
+                    <tr class="bg-goldbrand-600 text-white">
+                      <th class="py-2 px-3 text-left font-bold border border-slate-300">Total Member Gets Breakdown</th>
+                      <th class="py-2 px-3 text-left font-bold border border-slate-300">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody class="text-slate-800">
+                    <tr class="bg-white">
+                      <td class="py-2 px-3 border border-slate-300">Months Paid (Seabo)</td>
+                      <td class="py-2 px-3 border border-slate-300">R${formatNum(seaboPaidTotal)}</td>
+                    </tr>
+                    <tr class="bg-white">
+                      <td class="py-2 px-3 border border-slate-300">+ Tier Values Total</td>
+                      <td class="py-2 px-3 border border-slate-300">R${formatNum(tierValuesTotal)}</td>
+                    </tr>
+                    <tr class="bg-white">
+                      <td class="py-2 px-3 border border-slate-300">+ Tsoala (20% Interest) Paid</td>
+                      <td class="py-2 px-3 border border-slate-300">R${formatNum(totalTsoalaPaid)}</td>
+                    </tr>
+                    <tr class="bg-white">
+                      <td class="py-2 px-3 border border-slate-300">- Unpaid Loan Deducted</td>
+                      <td class="py-2 px-3 border border-slate-300">${unpaidLoan > 0 ? '-R' + formatNum(unpaidLoan) : 'R0 (Paid)'}</td>
+                    </tr>
+                    <tr class="bg-goldbrand-50 text-tealbrand-800">
+                      <td class="py-2 px-3 border border-slate-300">= TOTAL MEMBER GETS</td>
+                      <td class="py-2 px-3 border border-slate-300">R${formatNum(totalMemberGets)}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Next suggested month for Kalimo
+      const usedMonths = new Set(computedKalimo.map(r => r.month));
+      const nextMonth = MONTHS.find(mo => !usedMonths.has(mo)) || 'Dec';
+
+      container.innerHTML = `
         <!-- Member Header Card -->
         <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -1077,25 +858,18 @@
                   <span>Copy</span>
                 </button>
               ` : ''}
-              ${isEditUnlocked ? `
-                <button type="button" onclick="openEditMpesaModal('${m.id}')" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-white border border-tealbrand-200 text-tealbrand-700 hover:bg-tealbrand-50 transition no-print">
-                  <i data-lucide="pencil" class="w-3 h-3"></i>
-                  <span>${m.mpesa ? 'Edit' : 'Add'} M-PESA</span>
-                </button>
-              ` : ''}
+              <button type="button" onclick="openEditMpesaModal('${m.id}')" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-white border border-tealbrand-200 text-tealbrand-700 hover:bg-tealbrand-50 transition no-print">
+                <i data-lucide="pencil" class="w-3 h-3"></i>
+                <span>${m.mpesa ? 'Edit' : 'Add'} M-PESA</span>
+              </button>
             </div>
             <div class="flex flex-wrap items-center gap-2 mt-2 no-print">
               <button type="button" onclick="exportMemberPdf('${m.id}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-tealbrand-700 text-white hover:bg-tealbrand-800 transition">
                 <span>Export PDF</span>
               </button>
-              <button type="button" onclick="exportMemberCsv('${m.id}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border border-tealbrand-700 text-tealbrand-700 bg-white hover:bg-tealbrand-50 transition">
-                <span>Export CSV</span>
+              <button type="button" onclick="openDeleteMemberModal('${m.id}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border border-rose-300 text-rose-600 bg-white hover:bg-rose-50 transition">
+                <span>Delete Member</span>
               </button>
-              ${isEditUnlocked ? `
-                <button type="button" onclick="openDeleteMemberModal('${m.id}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border border-rose-300 text-rose-600 bg-white hover:bg-rose-50 transition">
-                  <span>Delete Member</span>
-                </button>
-              ` : ''}
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-3 text-xs">
@@ -1118,7 +892,7 @@
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-4 py-3 bg-tealbrand-700 text-white flex items-center justify-between">
             <h3 class="text-sm font-bold tracking-wide">${escapeHtml(m.name)} — Monthly Tier Payments</h3>
-            <span class="text-xs text-tealbrand-100">${isEditUnlocked ? 'Click ✓ to mark month Paid' : 'Locked (View Only)'}</span>
+            <span class="text-xs text-tealbrand-100">Click ✓ to mark month Paid</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm border-collapse">
@@ -1138,12 +912,12 @@
                       <td class="py-2 px-4 font-bold text-tealbrand-800">${mo}</td>
                       <td class="py-2 px-4 text-right font-bold text-slate-800">${formatNum(r.amount)}</td>
                       <td class="py-2 px-4 text-center">
-                        <button type="button" ${isEditUnlocked ? `onclick="toggleSeaboPaid('${m.id}', '${mo}')"` : 'disabled'} class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-sm font-extrabold transition ${!isEditUnlocked ? 'cursor-not-allowed opacity-75 ' : ''}${r.paid ? 'bg-emerald-600 border-emerald-600 text-white shadow-xs' : 'bg-white border-slate-300 text-slate-300 ' + (isEditUnlocked ? 'hover:border-tealbrand-600 hover:text-tealbrand-600' : '')}">
+                        <button type="button" onclick="toggleSeaboPaid('${m.id}', '${mo}')" class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-sm font-extrabold transition ${r.paid ? 'bg-emerald-600 border-emerald-600 text-white shadow-xs' : 'bg-white border-slate-300 text-slate-300 hover:border-tealbrand-600 hover:text-tealbrand-600'}">
                           ✓
                         </button>
                       </td>
                       <td class="py-2 px-4 text-center">
-                        <select ${isEditUnlocked ? `onchange="changeMonthTier('${m.id}', '${mo}', this.value)"` : 'disabled'} class="px-2 py-1 text-xs font-bold border border-slate-200 rounded-md bg-white text-tealbrand-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600 ${!isEditUnlocked ? 'opacity-75 cursor-not-allowed bg-slate-50' : ''}">
+                        <select onchange="changeMonthTier('${m.id}', '${mo}', this.value)" class="px-2 py-1 text-xs font-bold border border-slate-200 rounded-md bg-white text-tealbrand-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600">
                           ${TIERS.map(t => `<option value="${t}" ${r.tier === t ? 'selected' : ''}>${t}</option>`).join('')}
                         </select>
                       </td>
@@ -1172,7 +946,6 @@
             <span class="text-xs font-bold bg-goldbrand-500 text-white px-2.5 py-1 rounded-full">Tsoala Paid: R${formatNum(totalTsoalaPaid)}</span>
           </div>
 
-          ${isEditUnlocked ? `
           <!-- Simple Inline Entry Bar for Kalimo -->
           <div class="p-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-end gap-2.5 no-print">
             <div>
@@ -1193,7 +966,6 @@
               Record Month
             </button>
           </div>
-          ` : ''}
 
           <div class="overflow-x-auto">
             <table class="w-full text-sm border-collapse">
@@ -1213,12 +985,12 @@
                     <td class="py-2.5 px-4 font-semibold text-slate-800">${r.formula}</td>
                     <td class="py-2.5 px-4 text-right font-extrabold text-emerald-700 whitespace-nowrap">${formatNum(r.tsoala)}</td>
                     <td class="py-2.5 px-4 text-center">
-                      <button type="button" ${isEditUnlocked ? `onclick="toggleTsoalaPaid('${m.id}', '${r.id}')"` : 'disabled'} class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-sm font-extrabold transition ${!isEditUnlocked ? 'cursor-not-allowed opacity-75 ' : ''}${r.tsoalaPaid ? 'bg-emerald-600 border-emerald-600 text-white shadow-xs' : 'bg-white border-slate-300 text-slate-300 ' + (isEditUnlocked ? 'hover:border-emerald-600 hover:text-emerald-600' : '')}">
+                      <button type="button" onclick="toggleTsoalaPaid('${m.id}', '${r.id}')" class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-sm font-extrabold transition ${r.tsoalaPaid ? 'bg-emerald-600 border-emerald-600 text-white shadow-xs' : 'bg-white border-slate-300 text-slate-300 hover:border-emerald-600 hover:text-emerald-600'}">
                         ✓
                       </button>
                     </td>
                     <td class="py-2.5 px-4 text-right no-print">
-                      ${isEditUnlocked ? `<button type="button" onclick="deleteKalimoRow('${m.id}', '${r.id}')" title="Remove row" class="text-xs text-slate-400 hover:text-rose-600">✕</button>` : ''}
+                      <button type="button" onclick="deleteKalimoRow('${m.id}', '${r.id}')" title="Remove row" class="text-xs text-slate-400 hover:text-rose-600">✕</button>
                     </td>
                   </tr>
                 `).join('') : `
@@ -1393,7 +1165,7 @@
       showToast(`Deleted ${name} from the book.`);
     });
 
-    // Per-Member Export (PDF & CSV)
+    // Per-Member Export (PDF)
     function exportMemberPdf(memberId) {
       const m = state.members.find(x => x.id === memberId);
       if (!m) return;
@@ -1466,31 +1238,6 @@
       const safeName = (m.name || 'member').toLowerCase().replace(/[^a-z0-9]+/g, '_');
       doc.save(`${safeName}_ledger.pdf`);
       showToast(`Downloaded ${safeName}_ledger.pdf`);
-    }
-
-    function exportMemberCsv(memberId) {
-      const m = state.members.find(x => x.id === memberId);
-      if (!m) return;
-      const lines = [`Member,${JSON.stringify(m.name)}`, `M-PESA,${JSON.stringify(m.mpesa || '')}`, '', 'MONTHLY TIER PAYMENTS', 'Month,Amount,Paid,Tier'];
-      MONTHS.forEach(mo => {
-        const r = getSeaboRowState(m, mo);
-        lines.push([mo, r.amount, r.paid ? 'Paid' : 'Unpaid', r.tier].join(','));
-      });
-      const seaboTot = getMemberSeaboTotal(m);
-      const tierTot = getMemberTierValuesTotal(m);
-      const kalRows = computeKalimoRows(m.kalimoRows);
-      const tsoalaTot = kalRows.filter(r => r.tsoalaPaid).reduce((sum, r) => sum + r.tsoala, 0);
-      const remKal = getMemberLatestKalimo(m).balance;
-      const getsTot = seaboTot + tierTot + tsoalaTot - remKal;
-      lines.push(`TOTAL PAID,${seaboTot},,`);
-      lines.push('', 'KALIMO (LOAN) & TSOALA (20%)', 'Month,Kalimo,Remaining Balance,Tsoala (20%),Tsoala Paid');
-      kalRows.forEach(k => {
-        lines.push([k.month, JSON.stringify(k.formula), k.endBal, k.tsoala, k.tsoalaPaid ? 'Paid' : 'Unpaid'].join(','));
-      });
-      lines.push('', 'TOTAL MEMBER GETS', `Months Paid,${seaboTot}`, `Tier Values Total,${tierTot}`, `Tsoala Paid,${tsoalaTot}`, `Unpaid Loan Deducted,-${remKal}`, `Total Member Gets,${getsTot}`);
-      const safeName = (m.name || 'member').toLowerCase().replace(/[^a-z0-9]+/g, '_');
-      downloadFile(`${safeName}_ledger.csv`, lines.join('\n'), 'text/csv');
-      showToast(`Exported ${m.name}'s CSV.`);
     }
 
     // Export PDF / Backup / Restore / Reset
