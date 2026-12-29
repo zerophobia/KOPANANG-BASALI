@@ -58,7 +58,7 @@
             <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-tealbrand-700 leading-none">KOPANANG BASALI</h1>
             <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-goldbrand-100 text-goldbrand-700">Society of Super Women</span>
           </div>
-          <p class="text-xs font-semibold tracking-wider text-goldbrand-600 uppercase mt-0.5">Member Ledger Book • Seabo, Kalimo &amp; Tsoala (20%)</p>
+          <p id="lastEditedTimestamp" class="text-xs font-semibold text-goldbrand-600 mt-0.5">Last edited: —</p>
         </div>
       </div>
 
@@ -75,19 +75,6 @@
         <button id="btnDownloadUpdatedHtml" type="button" title="Download a fresh index.html with all current data baked inside it for everyone" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-code" class="lucide lucide-file-code w-3.5 h-3.5"><path d="M10 12.5 8 15l2 2.5"></path><path d="m14 12.5 2 2.5-2 2.5"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"></path></svg>
           <span>Download Updated HTML</span>
-        </button>
-        <button id="btnBackupJson" type="button" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 border border-slate-200 transition">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="save" class="lucide lucide-save w-3.5 h-3.5"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg>
-          <span class="hidden sm:inline">Backup</span>
-        </button>
-        <label id="labelRestoreJson" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="upload" class="lucide lucide-upload w-3.5 h-3.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg>
-          <span class="hidden sm:inline">Restore</span>
-          <input id="inputRestoreJson" type="file" accept="application/json" class="hidden">
-        </label>
-        <button id="btnResetData" type="button" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50 border border-rose-200 transition">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="rotate-ccw" class="lucide lucide-rotate-ccw w-3.5 h-3.5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
-          <span class="hidden sm:inline">Reset</span>
         </button>
       </div>
     </div>
@@ -553,29 +540,17 @@
       const lockBtn = document.getElementById('btnToggleLock');
       const addBtn = document.getElementById('btnAddMember');
       const downloadHtmlBtn = document.getElementById('btnDownloadUpdatedHtml');
-      const backupBtn = document.getElementById('btnBackupJson');
-      const restoreLabel = document.getElementById('labelRestoreJson');
-      const restoreInput = document.getElementById('inputRestoreJson');
-      const resetBtn = document.getElementById('btnResetData');
 
       if (isEditUnlocked) {
         lockBtn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300 hover:bg-emerald-200 shadow-sm transition';
         lockBtn.innerHTML = '<i data-lucide="unlock" class="w-4 h-4"></i><span>Editing Unlocked • Lock</span>';
         addBtn.classList.remove('opacity-50');
         downloadHtmlBtn.classList.remove('opacity-50');
-        backupBtn.classList.remove('opacity-50');
-        restoreLabel.classList.remove('opacity-50');
-        resetBtn.classList.remove('opacity-50');
-        restoreInput.disabled = false;
       } else {
         lockBtn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200 shadow-sm transition';
         lockBtn.innerHTML = '<i data-lucide="lock" class="w-4 h-4"></i><span>View Only • Unlock</span>';
         addBtn.classList.add('opacity-50');
         downloadHtmlBtn.classList.add('opacity-50');
-        backupBtn.classList.add('opacity-50');
-        restoreLabel.classList.add('opacity-50');
-        resetBtn.classList.add('opacity-50');
-        restoreInput.disabled = true;
       }
     }
 
@@ -707,12 +682,6 @@
               <span><strong>View-Only Mode:</strong> Records are protected. Only admins with the password can edit.</span>
             </div>
             <div class="flex items-center gap-2">
-              ${m.mpesa ? `
-                <button type="button" onclick="copyMpesa('${m.id}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition" title="Copy M-PESA number">
-                  <i data-lucide="copy" class="w-3 h-3"></i>
-                  <span>Copy M-PESA</span>
-                </button>
-              ` : ''}
               <button type="button" onclick="exportMemberPdf('${m.id}')" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg font-bold bg-tealbrand-700 text-white hover:bg-tealbrand-800 transition">
                 <span>Export PDF</span>
               </button>
@@ -748,7 +717,7 @@
                           <td class="py-1.5 px-3 border border-slate-300 text-slate-800">${mo}</td>
                           <td class="py-1.5 px-3 border border-slate-300 text-slate-800">${formatNum(r.amount)}</td>
                           <td class="py-1.5 px-3 border border-slate-300 ${r.paid ? 'text-emerald-700 font-semibold' : 'text-slate-600'}">${r.paid ? 'Paid' : 'Unpaid'}</td>
-                          <td class="py-1.5 px-3 border border-slate-300 text-slate-800">R${r.tier}</td>
+                          <td class="py-1.5 px-3 border border-slate-300 text-slate-800">${r.paid ? `<span class="inline-flex items-center justify-center w-9 h-9 rounded-full border-2 border-emerald-600 bg-emerald-50 text-emerald-800 font-bold text-xs">R${r.tier}</span>` : `R${r.tier}`}</td>
                         </tr>
                       `;
                     }).join('')}
@@ -852,12 +821,6 @@
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#E60000"/><path d="M5.5 16.5V7.5h2.6l3.9 5.5 3.9-5.5h2.6v9h-2.5v-5.2l-3 4.2h-2l-3-4.2v5.2H5.5z" fill="#ffffff"/><rect x="4" y="18.2" width="16" height="2.2" rx="1.1" fill="#22c55e"/></svg>
                 <span>M-PESA: ${m.mpesa ? `<span class="text-[#E60000]">${escapeHtml(m.mpesa)}</span>` : 'Not set'}</span>
               </span>
-              ${m.mpesa ? `
-                <button type="button" onclick="copyMpesa('${m.id}')" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition no-print" title="Copy M-PESA number">
-                  <i data-lucide="copy" class="w-3 h-3"></i>
-                  <span>Copy</span>
-                </button>
-              ` : ''}
               <button type="button" onclick="openEditMpesaModal('${m.id}')" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-white border border-tealbrand-200 text-tealbrand-700 hover:bg-tealbrand-50 transition no-print">
                 <i data-lucide="pencil" class="w-3 h-3"></i>
                 <span>${m.mpesa ? 'Edit' : 'Add'} M-PESA</span>
@@ -917,7 +880,7 @@
                         </button>
                       </td>
                       <td class="py-2 px-4 text-center">
-                        <select onchange="changeMonthTier('${m.id}', '${mo}', this.value)" class="px-2 py-1 text-xs font-bold border border-slate-200 rounded-md bg-white text-tealbrand-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600">
+                        <select onchange="changeMonthTier('${m.id}', '${mo}', this.value)" class="${r.paid ? 'w-11 h-11 text-center text-xs font-bold border-2 border-emerald-600 rounded-full bg-emerald-50 text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer' : 'px-2 py-1 text-xs font-bold border border-slate-200 rounded-md bg-white text-tealbrand-800 focus:outline-none focus:ring-2 focus:ring-tealbrand-600'}">
                           ${TIERS.map(t => `<option value="${t}" ${r.tier === t ? 'selected' : ''}>${t}</option>`).join('')}
                         </select>
                       </td>
@@ -1204,7 +1167,22 @@
         theme: 'grid',
         headStyles: { fillColor: [19, 70, 82] },
         footStyles: { fillColor: [253, 248, 238], textColor: [19, 70, 82], fontStyle: 'bold' },
-        styles: { fontSize: 9, cellPadding: 4 }
+        styles: { fontSize: 9, cellPadding: 4 },
+        didDrawCell: data => {
+          if (data.section === 'body' && data.column.index === 3) {
+            const mo = MONTHS[data.row.index];
+            const r = getSeaboRowState(m, mo);
+            if (r.paid) {
+              const cx = data.cell.x + Math.min(data.cell.width, 28) / 2 + 1;
+              const cy = data.cell.y + data.cell.height / 2;
+              doc.saveGraphicsState();
+              doc.setDrawColor(5, 150, 105);
+              doc.setLineWidth(1.2);
+              doc.circle(cx, cy, 8, 'S');
+              doc.restoreGraphicsState();
+            }
+          }
+        }
       });
 
       let nextY = doc.lastAutoTable.finalY + 18;
@@ -1319,7 +1297,22 @@
           theme: 'grid',
           headStyles: { fillColor: [19, 70, 82] },
           footStyles: { fillColor: [253, 248, 238], textColor: [19, 70, 82], fontStyle: 'bold' },
-          styles: { fontSize: 8.5, cellPadding: 3.5 }
+          styles: { fontSize: 8.5, cellPadding: 3.5 },
+          didDrawCell: data => {
+            if (data.section === 'body' && data.column.index === 3) {
+              const mo = MONTHS[data.row.index];
+              const r = getSeaboRowState(m, mo);
+              if (r.paid) {
+                const cx = data.cell.x + Math.min(data.cell.width, 26) / 2 + 1;
+                const cy = data.cell.y + data.cell.height / 2;
+                doc.saveGraphicsState();
+                doc.setDrawColor(5, 150, 105);
+                doc.setLineWidth(1.1);
+                doc.circle(cx, cy, 7.5, 'S');
+                doc.restoreGraphicsState();
+              }
+            }
+          }
         });
 
         let nextY = doc.lastAutoTable.finalY + 14;
@@ -1355,40 +1348,6 @@
       showToast('Downloaded PDF for all members.');
     });
 
-    document.getElementById('btnBackupJson').addEventListener('click', () => {
-      if (!requireEditAccess()) return;
-      const today = new Date().toISOString().slice(0, 10);
-      downloadFile(`kopanang_basali_book_${today}.json`, JSON.stringify(state, null, 2), 'application/json');
-      showToast('Downloaded backup.');
-    });
-
-    document.getElementById('labelRestoreJson').addEventListener('click', e => {
-      if (!isEditUnlocked) {
-        e.preventDefault();
-        openUnlockModal();
-      }
-    });
-
-    document.getElementById('inputRestoreJson').addEventListener('change', e => {
-      if (!requireEditAccess()) { e.target.value = ''; return; }
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (parsed && Array.isArray(parsed.members)) {
-            state = parsed;
-            saveState();
-            renderAll();
-            showToast('Backup restored.');
-          }
-        } catch { showToast('Invalid backup file.'); }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    });
-
     function downloadFile(filename, content, mime) {
       const blob = new Blob([content], { type: mime });
       const url = URL.createObjectURL(blob);
@@ -1398,30 +1357,37 @@
       URL.revokeObjectURL(url);
     }
 
-    document.getElementById('btnResetData').addEventListener('click', () => {
-      if (!requireEditAccess()) return;
-      openModal('modalReset');
-    });
-    document.getElementById('btnConfirmEmpty').addEventListener('click', () => {
-      if (!requireEditAccess()) return;
-      state = { selectedMemberId: null, members: [] };
-      saveState(); closeModal('modalReset'); renderAll();
-      showToast('Started fresh with empty book.');
-    });
-    document.getElementById('btnConfirmSample').addEventListener('click', () => {
-      if (!requireEditAccess()) return;
-      state = createSampleState();
-      saveState(); closeModal('modalReset'); renderAll();
-      showToast('Restored sample data.');
-    });
-
     document.getElementById('memberSearch').addEventListener('input', renderMemberList);
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
 
+    function updateLastEditedUI() {
+      const el = document.getElementById('lastEditedTimestamp');
+      if (!el) return;
+      if (!state || !state.lastUpdated) {
+        el.textContent = 'Last edited: Not recorded';
+        return;
+      }
+      const d = new Date(state.lastUpdated);
+      if (Number.isNaN(d.getTime())) {
+        el.textContent = 'Last edited: Not recorded';
+        return;
+      }
+      const formatted = d.toLocaleString('en-GB', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      el.textContent = `Last edited: ${formatted}`;
+    }
+
     function renderAll() {
+      updateLastEditedUI();
       updateLockUI();
       renderMemberList();
       renderBookPage();
