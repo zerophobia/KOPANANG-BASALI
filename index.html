@@ -105,6 +105,21 @@
     .kb-member-row:hover {
       transform: translateX(2px);
     }
+    @keyframes kbLoanBlink {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.75);
+      }
+      50% {
+        opacity: 0.25;
+        transform: scale(1.25);
+        box-shadow: 0 0 0 5px rgba(245, 158, 11, 0);
+      }
+    }
+    .kb-loan-blink {
+      animation: kbLoanBlink 1s ease-in-out infinite;
+    }
     @media print {
       .no-print { display: none !important; }
       body { background: #ffffff; }
@@ -157,44 +172,6 @@
           <span class="text-xs sm:text-sm font-bold tracking-wide uppercase">Total Group Money</span>
         </div>
         <span id="groupTotalMoney" class="text-xl sm:text-2xl font-extrabold tracking-tight tabular-nums">R15,515</span>
-      </div>
-      <div class="p-3 sm:p-4 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 bg-white">
-        <div class="rounded-xl border border-tealbrand-200/80 bg-tealbrand-50/60 px-3 py-2.5 flex items-center gap-2.5">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-tealbrand-700 text-white shrink-0">
-            <i data-lucide="piggy-bank" class="w-4 h-4"></i>
-          </span>
-          <div class="min-w-0">
-            <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-slate-500 truncate">Seabo Paid</div>
-            <div id="groupTotalSeabo" class="text-sm sm:text-base font-extrabold text-tealbrand-800 tabular-nums">R0</div>
-          </div>
-        </div>
-        <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2.5 flex items-center gap-2.5">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-600 text-white shrink-0">
-            <i data-lucide="trending-up" class="w-4 h-4"></i>
-          </span>
-          <div class="min-w-0">
-            <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-emerald-700 truncate">Tsoala Paid</div>
-            <div id="groupTotalTsoala" class="text-sm sm:text-base font-extrabold text-emerald-800 tabular-nums">R0</div>
-          </div>
-        </div>
-        <div class="rounded-xl border border-amber-200 bg-amber-50/70 px-3 py-2.5 flex items-center gap-2.5">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-600 text-white shrink-0">
-            <i data-lucide="hand-coins" class="w-4 h-4"></i>
-          </span>
-          <div class="min-w-0">
-            <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-amber-800 truncate">Unpaid Loans</div>
-            <div id="groupTotalUnpaid" class="text-sm sm:text-base font-extrabold text-amber-900 tabular-nums">R0</div>
-          </div>
-        </div>
-        <div class="rounded-xl border border-goldbrand-200 bg-goldbrand-50/80 px-3 py-2.5 flex items-center gap-2.5">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-goldbrand-600 text-white shrink-0">
-            <i data-lucide="users" class="w-4 h-4"></i>
-          </span>
-          <div class="min-w-0">
-            <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-goldbrand-700 truncate">Active Loans</div>
-            <div id="groupActiveLoansCount" class="text-sm sm:text-base font-extrabold text-tealbrand-800 tabular-nums">0</div>
-          </div>
-        </div>
       </div>
       <div class="px-4 py-2 bg-tealbrand-50/70 border-t border-tealbrand-200/70 flex flex-wrap items-center justify-between gap-2 text-xs text-tealbrand-800 no-print">
         <div class="flex items-center gap-2 font-semibold">
@@ -848,6 +825,14 @@
       { month: 'Dec', '2': 520, '3': 780, '4': 1040, '5': 1300, '10': 2600, '15': 3900 }
     ];
     const MONTHS = SEABO.map(s => s.month);
+    const MONTH_FULL_NAMES = {
+      Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April',
+      May: 'May', Jun: 'June', Jul: 'July', Aug: 'August',
+      Sep: 'September', Oct: 'October', Nov: 'November', Dec: 'December'
+    };
+    function formatMonthFull(mo) {
+      return MONTH_FULL_NAMES[mo] || mo;
+    }
     const TIERS = ['2', '3', '4', '5', '10', '15'];
     const STORAGE_KEY = 'kopanang_basali_notebook_v1';
     const ADMIN_PASSCODE = '20272028';
@@ -1203,7 +1188,7 @@
       document.getElementById('kalimoPartialInput').value = '';
       saveState();
       renderAll();
-      showToast(`Updated ${month} Kalimo for ${m.name}`);
+      showToast(`Updated ${formatMonthFull(month)} Kalimo for ${m.name}`);
     }
 
     function deleteKalimoRow(memberId, rowId) {
@@ -1246,14 +1231,14 @@
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5">
                   <span class="font-bold text-sm text-tealbrand-800 truncate">${escapeHtml(m.name)}</span>
-                  ${kal.balance > 0 ? `<span title="Active Kalimo loan: R${formatNum(kal.balance)}" class="w-2 h-2 rounded-full bg-amber-500 ring-2 ring-amber-200 shrink-0"></span>` : ''}
+                  ${kal.balance > 0 ? `<span title="Active Kalimo loan: R${formatNum(kal.balance)}" class="kb-loan-blink inline-block w-2.5 h-2.5 rounded-full bg-amber-500 ring-2 ring-amber-300 shrink-0"></span>` : ''}
                 </div>
                 <div class="text-[11px] text-slate-500 mt-0.5">Seabo: <strong>R${formatNum(seaboTot)}</strong> • Kalimo: <strong class="${kal.balance > 0 ? 'text-amber-700' : 'text-emerald-700'}">R${formatNum(kal.balance)}</strong></div>
                 <div class="mt-1.5 flex items-center gap-2">
                   <div class="flex-1 h-1.5 rounded-full bg-slate-200/80 overflow-hidden max-w-[140px]">
                     <div class="h-full rounded-full ${paidCount === 12 ? 'bg-emerald-500' : 'bg-tealbrand-600'} transition-all" style="width:${pct}%"></div>
                   </div>
-                  <span class="text-[10px] font-bold text-slate-500 tabular-nums shrink-0">${paidCount}/12 mo</span>
+                  <span class="text-[10px] font-bold text-slate-500 tabular-nums shrink-0">${paidCount}/12 months</span>
                 </div>
                 ${m.mpesa ? `<div class="text-[11px] text-tealbrand-800 font-bold mt-1 flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#E60000"/><path d="M5.5 16.5V7.5h2.6l3.9 5.5 3.9-5.5h2.6v9h-2.5v-5.2l-3 4.2h-2l-3-4.2v5.2H5.5z" fill="#ffffff"/><rect x="4" y="18.2" width="16" height="2.2" rx="1.1" fill="#22c55e"/></svg><span>M-PESA: ${escapeHtml(m.mpesa)}</span></div>` : ''}
               </div>
@@ -1337,7 +1322,7 @@
                       const r = getSeaboRowState(m, mo);
                       return `
                         <tr class="bg-white">
-                          <td class="py-1.5 px-3 border border-slate-300 text-slate-800">${mo}</td>
+                          <td class="py-1.5 px-3 border border-slate-300 text-slate-800">${formatMonthFull(mo)}</td>
                           <td class="py-1.5 px-3 border border-slate-300 text-slate-800">${formatNum(r.amount)}</td>
                           <td class="py-1.5 px-3 border border-slate-300">${r.paid ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">✓ Paid</span>' : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">Unpaid</span>'}</td>
                           <td class="py-1.5 px-3 border border-slate-300 text-slate-800">${r.paid ? `<span class="inline-flex items-center justify-center w-9 h-9 rounded-full border-2 border-emerald-600 bg-emerald-50 text-emerald-800 font-bold text-xs">R${r.tier}</span>` : `R${r.tier}`}</td>
@@ -1371,7 +1356,7 @@
                   <tbody>
                     ${computedKalimo.length ? computedKalimo.map(k => `
                       <tr class="bg-white">
-                        <td class="py-1.5 px-3 border border-slate-300 text-slate-800 whitespace-nowrap">${k.month}</td>
+                        <td class="py-1.5 px-3 border border-slate-300 text-slate-800 whitespace-nowrap">${formatMonthFull(k.month)}</td>
                         <td class="py-1.5 px-3 border border-slate-300 text-slate-800">${k.formula}</td>
                         <td class="py-1.5 px-3 border border-slate-300 text-slate-800 whitespace-nowrap">R${formatNum(k.endBal)}</td>
                         <td class="py-1.5 px-3 border border-slate-300 text-slate-800 whitespace-nowrap">R${formatNum(k.tsoala)}</td>
@@ -1515,7 +1500,7 @@
                   const r = getSeaboRowState(m, mo);
                   return `
                     <tr class="${r.paid ? 'bg-emerald-50/40' : 'hover:bg-slate-50'}">
-                      <td class="py-2 px-4 font-bold text-tealbrand-800">${mo}</td>
+                      <td class="py-2 px-4 font-bold text-tealbrand-800">${formatMonthFull(mo)}</td>
                       <td class="py-2 px-4 text-right font-bold text-slate-800">${formatNum(r.amount)}</td>
                       <td class="py-2 px-4 text-center">
                         <button type="button" onclick="toggleSeaboPaid('${m.id}', '${mo}')" class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-sm font-extrabold transition ${r.paid ? 'bg-emerald-600 border-emerald-600 text-white shadow-xs' : 'bg-white border-slate-300 text-slate-300 hover:border-tealbrand-600 hover:text-tealbrand-600'}">
@@ -1557,7 +1542,7 @@
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1">Month</label>
               <select id="kalimoMonthSelect" class="px-2.5 py-1.5 text-xs font-bold border border-slate-300 rounded-lg bg-white">
-                ${MONTHS.map(mo => `<option value="${mo}" ${mo === nextMonth ? 'selected' : ''}>${mo}</option>`).join('')}
+                ${MONTHS.map(mo => `<option value="${mo}" ${mo === nextMonth ? 'selected' : ''}>${formatMonthFull(mo)}</option>`).join('')}
               </select>
             </div>
             <div class="flex-1 min-w-[130px]">
@@ -1587,7 +1572,7 @@
               <tbody class="divide-y divide-slate-100">
                 ${computedKalimo.length ? computedKalimo.map(r => `
                   <tr class="hover:bg-slate-50">
-                    <td class="py-2.5 px-4 font-bold text-tealbrand-800 whitespace-nowrap">${r.month}</td>
+                    <td class="py-2.5 px-4 font-bold text-tealbrand-800 whitespace-nowrap">${formatMonthFull(r.month)}</td>
                     <td class="py-2.5 px-4 font-semibold text-slate-800">${r.formula}</td>
                     <td class="py-2.5 px-4 text-right font-extrabold text-emerald-700 whitespace-nowrap">${formatNum(r.tsoala)}</td>
                     <td class="py-2.5 px-4 text-center">
@@ -1843,7 +1828,7 @@
         head: [['Month', 'Amount (R)', 'Paid', 'Tier']],
         body: MONTHS.map(mo => {
           const r = getSeaboRowState(m, mo);
-          return [mo, formatNum(r.amount), r.paid ? 'Paid' : 'Unpaid', `R${r.tier}`];
+          return [formatMonthFull(mo), formatNum(r.amount), r.paid ? 'Paid' : 'Unpaid', `R${r.tier}`];
         }),
         foot: [['TOTAL PAID', `R${formatNum(seaboTot)}`, '', `Tier Sum: R${formatNum(tierTot)}`]],
         theme: 'grid',
@@ -1872,7 +1857,7 @@
         startY: nextY,
         head: [['Month', 'Kalimo (Loan)', 'Remaining', 'Tsoala (20%)', 'Tsoala Paid']],
         body: kalRows.length
-          ? kalRows.map(k => [k.month, k.formula, `R${formatNum(k.endBal)}`, `R${formatNum(k.tsoala)}`, k.tsoalaPaid ? 'Paid' : 'Unpaid'])
+          ? kalRows.map(k => [formatMonthFull(k.month), k.formula, `R${formatNum(k.endBal)}`, `R${formatNum(k.tsoala)}`, k.tsoalaPaid ? 'Paid' : 'Unpaid'])
           : [['—', 'No Kalimo recorded', 'R0', 'R0', '—']],
         theme: 'grid',
         headStyles: { fillColor: [19, 70, 82] },
@@ -1974,7 +1959,7 @@
           head: [['Month', 'Amount (R)', 'Paid', 'Tier']],
           body: MONTHS.map(mo => {
             const r = getSeaboRowState(m, mo);
-            return [mo, formatNum(r.amount), r.paid ? 'Paid' : 'Unpaid', `R${r.tier}`];
+            return [formatMonthFull(mo), formatNum(r.amount), r.paid ? 'Paid' : 'Unpaid', `R${r.tier}`];
           }),
           foot: [['TOTAL PAID', `R${formatNum(seaboTot)}`, '', `Tier Sum: R${formatNum(tierTot)}`]],
           theme: 'grid',
@@ -2003,7 +1988,7 @@
           startY: nextY,
           head: [['Month', 'Kalimo (Loan)', 'Remaining', 'Tsoala (20%)', 'Tsoala Paid']],
           body: kalRows.length
-            ? kalRows.map(k => [k.month, k.formula, `R${formatNum(k.endBal)}`, `R${formatNum(k.tsoala)}`, k.tsoalaPaid ? 'Paid' : 'Unpaid'])
+            ? kalRows.map(k => [formatMonthFull(k.month), k.formula, `R${formatNum(k.endBal)}`, `R${formatNum(k.tsoala)}`, k.tsoalaPaid ? 'Paid' : 'Unpaid'])
             : [['—', 'No Kalimo recorded', 'R0', 'R0', '—']],
           theme: 'grid',
           headStyles: { fillColor: [19, 70, 82] },
@@ -2071,28 +2056,18 @@
     }
 
     function updateGroupMoneyUI() {
-      let grandSeabo = 0, grandTier = 0, grandTsoala = 0, grandUnpaid = 0, activeLoanMembers = 0;
+      let grandSeabo = 0, grandTier = 0, grandTsoala = 0, grandUnpaid = 0;
       (state.members || []).forEach(m => {
         grandSeabo += getMemberSeaboTotal(m);
         grandTier += getMemberTierValuesTotal(m);
         const kalRows = computeKalimoRows(m.kalimoRows);
         grandTsoala += kalRows.filter(r => r.tsoalaPaid).reduce((sum, r) => sum + r.tsoala, 0);
-        const bal = getMemberLatestKalimo(m).balance;
-        grandUnpaid += bal;
-        if (bal > 0) activeLoanMembers += 1;
+        grandUnpaid += getMemberLatestKalimo(m).balance;
       });
       const grandTotal = grandSeabo + grandTier + grandTsoala - grandUnpaid;
 
       const elTotal = document.getElementById('groupTotalMoney');
       if (elTotal) elTotal.textContent = `R${formatNum(grandTotal)}`;
-      const elSeabo = document.getElementById('groupTotalSeabo');
-      if (elSeabo) elSeabo.textContent = `R${formatNum(grandSeabo)}`;
-      const elTsoala = document.getElementById('groupTotalTsoala');
-      if (elTsoala) elTsoala.textContent = `R${formatNum(grandTsoala)}`;
-      const elUnpaid = document.getElementById('groupTotalUnpaid');
-      if (elUnpaid) elUnpaid.textContent = `R${formatNum(grandUnpaid)}`;
-      const elActive = document.getElementById('groupActiveLoansCount');
-      if (elActive) elActive.textContent = `${activeLoanMembers}`;
     }
 
     function renderAll() {
